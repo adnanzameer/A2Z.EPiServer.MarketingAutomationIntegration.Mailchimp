@@ -1,17 +1,16 @@
-﻿using MailChimp.Net.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using MailChimp.Net.Models;
 
-namespace A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp
+namespace A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp;
+
+public interface IMailchimpService
 {
-    public interface IMailchimpService
-    {
-        List<List> GetLists();
-        Dictionary<string, string> GetListsAsDictionary();
-        List GetListByName(string name);
-        List GetListById(string id);
-        List<MergeField> GetFormFields(string listId);
-        Dictionary<string, string> GetFormFieldsAsDictionary(string listId);
-        Member Send(string listId, Dictionary<string, string> fields);
-        Member AddOrUpdateMember(string listId, Member member);
-    }
+    List<List> GetLists();
+    Dictionary<string, string> GetListsAsDictionary();
+    List GetListByName(string name);
+    List GetListById(string id);
+    List<MergeField> GetFormFields(string listId);
+    Dictionary<string, string> GetFormFieldsAsDictionary(string listId);
+    Member Send(string listId, Dictionary<string, string> fields);
+    Member AddOrUpdateMember(string listId, Member member);
 }

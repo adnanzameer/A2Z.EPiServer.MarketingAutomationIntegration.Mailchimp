@@ -1,18 +1,12 @@
 # A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp
-The **A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp** is a freely available module. If you find it beneficial, you can show your support by treating me to a coffee on [Ko-fi](https://ko-fi.com/U7U2STV29):
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U7U2STV29)
 
 ## Description
-[![Platform](https://img.shields.io/badge/Platform-.NET%20-blue.svg?style=flat)](https://docs.microsoft.com/en-us/dotnet/)
-[![Platform](https://img.shields.io/badge/Platform-.NET%206-blue.svg?style=flat)](https://docs.microsoft.com/en-us/dotnet/)
-[![Platform](https://img.shields.io/badge/Optimizely-%2012-blue.svg?style=flat)](http://world.episerver.com/cms/)
-[![Platform](https://img.shields.io/badge/EPiServer-%2012-orange.svg?style=flat)](http://world.episerver.com/cms/)
+[![Platform](https://img.shields.io/badge/Platform-.NET%2010-blue.svg?style=flat)](https://docs.microsoft.com/en-us/dotnet/)
+[![Platform](https://img.shields.io/badge/Optimizely%20CMS-13-blue.svg?style=flat)](http://world.episerver.com/cms/)
+[![Platform](https://img.shields.io/badge/EPiServer.Forms-6-orange.svg?style=flat)](http://world.episerver.com/cms/)
 
 
 The A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp package enhances Optimizely Forms by seamlessly integrating with Mailchimp, catering to both developers and marketers. It moves beyond the traditional use of Mailchimp's embedded forms for email list collection, enabling direct connection and data posting to a Mailchimp list via its API. This integration simplifies email marketing automation within Optimizely, offering a streamlined approach for audience engagement.
-
-### *This addon draws significant inspiration from a blog post by [Joshua Folkerts](https://world.optimizely.com/blogs/Joshua-Folkerts/Dates/2019/2/episerver-form-mailchimp-integration/).
 
 ## Installation
 
@@ -28,31 +22,27 @@ dotnet add package A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp
 
 This package enhances performance by using a scheduled job ([A2Z] Mailchimp Cache Manager) to preload items, offering a more efficient solution than the standard method of on-demand caching at the first request. The usual technique may introduce a brief delay while the system sets up the cache for the first time. To circumvent this, it's advisable to set up a scheduled job that pre-fills the cache for the forms, thus removing the necessity for immediate data fetch from Mailchimp during load times. The procedure entails retrieving all Mailchimp lists and then going through these lists to gather all pertinent fields, guaranteeing immediate availability of data without any waiting period.
 
-### Startup.cs
+### Program.cs
 
-Add the `AddMarketingAutomationMailchimp` handler in the `Startup.cs` within the `ConfigureServices` method. Here's an example with all available configurations:
+Add the `AddMarketingAutomationMailchimp` handler in `Program.cs`. Here's an example with all available configurations:
 
 ```C#
-public void ConfigureServices(IServiceCollection services)
-{   
-    services.AddMarketingAutomationMailchimp(o =>
+builder.Services.AddMarketingAutomationMailchimp(o =>
+{
+    o.MailChimpApiKey = "ApiKey";
+    o.RequiredInterests = new List<string> { "b5423646b8", "f24a1b729b" };
+    o.OptionalInterests = new List<OptionalInterest>
     {
-        o.MailChimpApiKey = "ApiKey";
-        o.RequiredInterests = new List<string> { "b5423646b8", "f24a1b729b" };
-        o.OptionalInterests = new List<OptionalInterest>
+        new()
         {
-            new()
-            {
-                Key = "Alloy News", Value = "a5423146b8"
-            },
-            new()
-            {
-                Key = "Alloy Announcements", Value = "d24e1f719b"
-            }
-        };
-    });
-...
-}
+            Key = "Alloy News", Value = "a5423146b8"
+        },
+        new()
+        {
+            Key = "Alloy Announcements", Value = "d24e1f719b"
+        }
+    };
+});
 ```
 
 In addition, the configuration can be read from the `appsettings.json`:
@@ -122,6 +112,10 @@ Feel free to submit a pull request if you identify any areas that could be enhan
 If you have new ideas or feature requests that can make this tool even more useful for you or the community, please feel free to open a new issue at the following link.
 
 https://github.com/adnanzameer/A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp/issues
+
+## Optimizely (Episerver) CMS 12 Support
+
+For users still on Optimizely (Episerver) CMS 12, SEOBOOST is available on: [https://github.com/adnanzameer/A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp/tree/CMS12](https://github.com/adnanzameer/A2Z.EPiServer.MarketingAutomationIntegration.Mailchimp/tree/CMS12)
 
 ## Changelog
 
